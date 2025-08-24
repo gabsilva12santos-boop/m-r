@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmação Chá</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #E2725B; /* Terracota */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #E2725B;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #E2725B;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #d35b46;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Confirmação do Chá</h2>
+    <form id="formulario">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="telefone">Telefone:</label>
+      <input type="text" id="telefone" name="telefone" required>
+
+      <label for="item">Escolha seu item:</label>
+      <select id="item" name="item" required>
+        <option value="">Selecione...</option>
+        <option value="Jogo de Copos">Jogo de Copos</option>
+        <option value="Airfryer">Airfryer</option>
+        <option value="Bolera de Vidro">Bolera de Vidro</option>
+      </select>
+
+      <button type="submit">Confirmar Presença</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let nome = document.getElementById("nome").value;
+      let telefone = document.getElementById("telefone").value;
+      let item = document.getElementById("item").value;
+
+      // URL da WebApp publicada do Apps Script
+      let url = "https://script.google.com/macros/s/AKfycbzBByAo27DaYAB_CtFpYk2QMbBaiaiwrPwQH33ggJo0ZBNPcGlcJwV5WeL2UVNiAAox8Q/exec";
+
+      // Envia para a planilha
+      fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+          "nome": nome,
+          "telefone": telefone,
+          "item": item
+        })
+      })
+      .then(response => response.text())
+      .then(data => {
+        console.log("Enviado para planilha:", data);
+
+        // Redireciona para WhatsApp
+        let mensagem = `Confirmação do chá:%0A%0ANome: ${nome}%0ATelefone: ${telefone}%0AItem: ${item}`;
+        window.location.href = `https://wa.me/5571986844392?text=${mensagem}`;
+      })
+      .catch(error => console.error("Erro:", error));
+    });
+  </script>
+</body>
+</html>
